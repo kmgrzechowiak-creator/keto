@@ -140,6 +140,21 @@ Dodając zdjęcie z podpisem, użyj `<figure class="print"><div class="frame"><i
 Czcionki są w formacie WOFF2 (podzbiory „latin" i „latin-ext", czyli z polskimi znakami); nie podmieniaj ich na kroje bez
 polskich liter (np. Caprasimo ich nie ma).
 
+## Ebooki (PDF)
+
+`_src/ebooki/desery-bez-cukru/` zawiera przykładowy ebook „Desery bez cukru" (10 przepisów, A5, 26 stron) w tym samym stylu co strona.
+Przepisy i składniki są w `przepisy.py`, układ stron w `build.py`, wygląd w `ebook.css`.
+
+```bash
+python3 _src/ebooki/desery-bez-cukru/build.py --pdf          # wersja próbna (z oznaczeniami szkicu)
+python3 _src/ebooki/desery-bez-cukru/build.py --pdf --final  # bez oznaczeń, po przetestowaniu przepisów
+```
+
+Do PDF potrzebny jest Chrome lub Chromium (zmienna `CHROME` wskazuje przeglądarkę, jeśli nie zostanie znaleziona sama).
+**Makra nie są wpisane ręcznie:** generator liczy je ze składników (tabela w `przepisy.py`), więc to tylko szacunek.
+Przed sprzedażą każdy przepis trzeba upiec, zważyć i poprawić ilości oraz wartości. Katalog `_src` nie jest publikowany
+(patrz `netlify.toml`), więc PDF nie trafia do sieci, dopóki sam go gdzieś nie wgrasz.
+
 ## Reklamy Meta: bezpieczna narracja
 
 Konspekt ostrzega, że Meta ocenia też stronę docelową. Teksty na stronie mówią o smaku i rodzinie, nie
